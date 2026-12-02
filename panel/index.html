@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kol – כתוביות ותמונות</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="sim/sim.css">
+</head>
+<body class="view-subs">
+  <header class="top">
+    <span class="logo"><i class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 10v4M9.5 6.5v11M14 9v6M18.5 7.5v9"/></svg></i><span>Kol</span></span>
+    <nav class="seg main-tabs" id="viewTabs">
+      <button data-v="subs"><i data-icon="captions"></i><span>כתוביות</span></button>
+      <button data-v="style"><i data-icon="brush"></i><span>עיצוב</span></button>
+      <button data-v="images"><i data-icon="photo"></i><span>תמונות</span></button>
+      <button data-v="video" class="pr-only"><i data-icon="video"></i><span>וידאו</span></button>
+      <button data-v="sound"><i data-icon="wave"></i><span>סאונד</span></button>
+      <button data-v="download"><i data-icon="download"></i><span>הורדה</span></button>
+    </nav>
+    <div class="top-actions">
+      <button id="engineBadge" class="badge" title="מצב המנוע"><i class="dot"></i><span>בודק מנוע…</span></button>
+      <button id="btnSettings" class="icon-btn" title="הגדרות"><i data-icon="gear"></i></button>
+    </div>
+  </header>
+
+  <div id="hostBar" class="host-bar">
+    <span id="hostText">מתחבר…</span>
+    <button id="btnRefresh" class="icon-btn small" title="רענון"><i data-icon="refresh"></i></button>
+  </div>
+
+  <div class="layout">
+    <!-- Live preview: pinned on the subtitles and style tabs -->
+    <aside class="stage">
+      <div id="preview" class="preview-box"></div>
+      <div class="stage-bar">
+        <span id="pvLabel" class="hint">תצוגה מקדימה · אפשר לגרור את הכתובית</span>
+        <button id="pvFrame" class="icon-btn small" title="הצג את הפריים שתחת הסמן ברצף"><i data-icon="camera"></i></button>
+        <button id="pvPlay" class="icon-btn small" title="עצור / נגן את האנימציה"><i data-icon="pause"></i></button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- Subtitles: transcribe + edit -->
+      <section class="tab" data-tab="subs">
+        <div id="noTarget" class="notice hidden">
+          <i class="ico gray" data-icon="film"></i>
+          <div class="n-body"><b id="noTargetTitle"></b><span id="noTargetText" class="hint"></span></div>
+          <button id="noTargetRetry" class="text-btn"><i data-icon="refresh"></i>בדוק שוב</button>
+        </div>
+
+        <h3 class="section-title">תמלול</h3>
+        <div class="grp">
+          <div class="row-f has-icon"><i class="ico blue" data-icon="wave"></i><label>מקור</label><div class="seg" id="rangeSeg"></div></div>
+          <div class="row-f has-icon">
+            <i class="ico indigo" data-icon="globe"></i>
+            <label>שפה</label>
+            <div class="seg" id="langSeg">
+              <button data-v="he">עברית</button>
+              <button data-v="en">English</button>
+              <button data-v="auto">מעורב</button>
+            </div>
+          </div>
+          <div class="row-f has-icon">
+            <i class="ico orange" data-icon="text"></i>
+            <input id="prompt" class="bare" type="text" dir="auto" placeholder="מילים מיוחדות: שמות, מותגים, מונחים">
+          </div>
+          <div class="row-f has-icon pr-only">
+            <i class="ico pink" data-icon="music"></i>
+            <label class="toggle"><span>לדלג על שירים עם מילים</span><input type="checkbox" id="skipLyrics"><i></i></label>
+          </div>
+        </div>
+        <p class="section-foot">מילים מיוחדות עוזרות לזהות נכון שמות ומונחים.<span class="pr-only"> Kol בודק כל מסלול אודיו: שיר עם מילים לא ייכנס לכתוביות, ותקבל הודעה.</span></p>
+
+        <div class="actions">
+          <button id="btnTranscribe" class="primary grow">תמלל</button>
+          <button id="btnCancel" class="ghost hidden">ביטול</button>
+        </div>
+        <div id="progress" class="progress hidden">
+          <div class="bar"><i id="progressFill"></i></div>
+          <div class="progress-text"><span id="progressLabel"></span><span id="progressPct" dir="ltr"></span></div>
+          <div id="progressLine" class="progress-line" dir="auto"></div>
+        </div>
+        <div id="transcribeError" class="error hidden"></div>
+        <div id="lyricsNote" class="notice hidden">
+          <i class="ico pink" data-icon="music"></i>
+          <div class="n-body"><b id="lyricsTitle"></b><span id="lyricsText" class="hint"></span></div>
+          <button id="lyricsInclude" class="text-btn">לתמלל בכל זאת</button>
+        </div>
+
+        <h3 class="section-title">עריכה <span id="subsSummary" class="summary"></span></h3>
+        <div class="edit-tools">
+          <button id="btnUndo" class="text-btn" title="ביטול פעולה אחרונה" disabled><i data-icon="undo"></i>בטל</button>
+          <button id="btnRebuild" class="text-btn" title="חלוקה מחדש לפי ההגדרות (מוחק עריכות)"><i data-icon="resplit"></i>חלק מחדש</button>
+          <span class="spacer"></span>
+          <button id="btnExportSrt" class="text-btn"><i data-icon="srt"></i>SRT</button>
+          <button id="btnClearAll" class="text-btn red"><i data-icon="trash"></i>נקה הכול</button>
+        </div>
+        <div id="empty" class="empty">
+          <div class="art"><i data-icon="text"></i></div>
+          <b>עוד אין כתוביות</b>
+          <span>לחץ "תמלל" – אחר כך אפשר לתקן מילים, לפצל ולמזג לפני שמכניסים לטיימליין.</span>
+        </div>
+        <div id="subsList" class="subs"></div>
+      </section>
+
+      <!-- Style -->
+      <section class="tab" data-tab="style">
+        <div class="seg big" id="styleTabs">
+          <button data-v="classic">קלאסי <small>סרט / טלוויזיה</small></button>
+          <button data-v="social">רשתות <small>טיקטוק / רילס</small></button>
+        </div>
+
+        <h3 class="section-title">סגנונות</h3>
+        <div class="presets" id="presetBar"></div>
+
+        <h3 class="section-title">טקסט</h3>
+        <div class="grp" id="textProps"></div>
+
+        <h3 class="section-title">מראה</h3>
+        <div class="grp" id="appearProps"></div>
+
+        <h3 class="section-title">מיקום</h3>
+        <div class="grp">
+          <div class="row-f col">
+            <div class="seg" id="posSeg">
+              <button data-v="top">למעלה</button>
+              <button data-v="middle">אמצע</button>
+              <button data-v="bottom">למטה</button>
+              <button data-v="custom">מותאם אישית</button>
+            </div>
+            <div id="posCustom" class="pos-custom hidden">
+              <label>X <input id="posX" type="number" min="0" max="100" step="0.5" dir="ltr"> %</label>
+              <label>Y <input id="posY" type="number" min="0" max="95" step="0.5" dir="ltr"> %</label>
+              <span class="hint">או גרור את הכתובית בתצוגה</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-title">אנימציה</h3>
+        <div class="presets" id="animPresetBar"></div>
+        <div class="grp">
+          <div class="row-f has-icon tap" id="animInRow"><i class="ico green" data-icon="enter"></i><span class="label">כניסה</span><span id="animInVal" class="value"></span><i class="chev" data-icon="chev"></i></div>
+          <div class="row-f has-icon tap" id="animOutRow"><i class="ico red" data-icon="exit"></i><span class="label">יציאה</span><span id="animOutVal" class="value"></span><i class="chev" data-icon="chev"></i></div>
+        </div>
+        <p class="section-foot">בפרמייר האנימציה נבנית על הקליפ של כל כתובית – לא צריך אפטר אפקטס.</p>
+
+        <h3 class="section-title">חלוקה לכתוביות</h3>
+        <div class="grp" data-style="classic">
+          <div class="row-f has-icon">
+            <i class="ico gray" data-icon="lines"></i>
+            <label>שורות</label>
+            <div class="seg" id="maxLinesSeg"><button data-v="1">1</button><button data-v="2">2</button></div>
+          </div>
+          <div class="row-f col"><label>תווים בשורה <b id="maxCharsVal" dir="ltr"></b></label><input type="range" id="maxChars" min="24" max="56" step="1"></div>
+          <div class="row-f col"><label>משך מינימלי <b id="minDurVal" dir="ltr"></b></label><input type="range" id="minDur" min="0.5" max="2" step="0.1"></div>
+          <div class="row-f col"><label>משך מקסימלי <b id="maxDurVal" dir="ltr"></b></label><input type="range" id="maxDur" min="3" max="8" step="0.5"></div>
+        </div>
+        <div class="grp" data-style="social">
+          <div class="row-f has-icon">
+            <i class="ico gray" data-icon="words"></i>
+            <label>מילים בכל פעם</label>
+            <div class="seg" id="wordsSeg">
+              <button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button>
+            </div>
+          </div>
+          <div class="row-f"><label class="toggle"><span>הסרת פיסוק</span><input type="checkbox" id="stripPunct"><i></i></label></div>
+        </div>
+      </section>
+
+      <!-- Images -->
+      <section class="tab" data-tab="images">
+
+        <h3 class="section-title">הדבקה</h3>
+        <div class="grp">
+          <div class="row-f has-icon">
+            <i class="ico teal" data-icon="clipboard"></i>
+            <label class="toggle"><span>ייבוא אוטומטי של כל תמונה שמעתיקים</span><input type="checkbox" id="autoImport"><i></i></label>
+          </div>
+          <div class="row-f has-icon">
+            <i class="ico purple" data-icon="wand"></i>
+            <label class="toggle"><span>להסיר רקע אוטומטית</span><input type="checkbox" id="pasteRemoveBg"><i></i></label>
+          </div>
+        </div>
+        <p class="section-foot">כשהייבוא האוטומטי פועל, כל תמונה שתעתיק – מהדפדפן, צילום מסך או קובץ מהסייר – נכנסת לבין "Kol Images" בפרויקט, באיכות מלאה, בלי להדביק.</p>
+        <div class="actions">
+          <button id="btnPaste" class="primary grow">הדבק לטיימליין</button>
+          <span class="kbd">Ctrl+V</span>
+        </div>
+        <div id="pasteProgress" class="progress hidden">
+          <div class="bar"><i id="pasteFill"></i></div>
+          <div class="progress-text"><span id="pasteLabel"></span><span id="pastePct" dir="ltr"></span></div>
+        </div>
+        <div id="pasteError" class="error hidden"></div>
+        <figure id="pastePreview" class="preview hidden">
+          <div class="checker"><img id="pasteImg" alt=""></div>
+          <figcaption id="pasteMeta" dir="auto"></figcaption>
+        </figure>
+
+        <h3 class="section-title">הסרת רקע</h3>
+        <div class="grp pad">
+          <p class="lead">בחר בטיימליין שכבת תמונה או וידאו ולחץ. נוצרת שכבה חדשה בלי רקע מעל המקור, והמקור מוסתר (הסאונד שלו נשאר).</p>
+        </div>
+        <div class="actions">
+          <button id="btnRemoveBg" class="primary grow">הסר רקע לשכבה הנבחרת</button>
+          <button id="btnCancelBg" class="ghost hidden">ביטול</button>
+        </div>
+        <div id="bgProgress" class="progress hidden">
+          <div class="bar"><i id="bgFill"></i></div>
+          <div class="progress-text"><span id="bgLabel"></span><span id="bgPct" dir="ltr"></span></div>
+        </div>
+        <div id="bgError" class="error hidden"></div>
+        <p class="section-foot">וידאו מעובד פריים אחרי פריים על כרטיס המסך – בערך שנייה לכל פריים.</p>
+      </section>
+
+      <!-- Video (Premiere): stabilizer and object cut-out -->
+      <section class="tab" data-tab="video">
+
+        <h3 class="section-title">ייצוב</h3>
+        <div class="grp">
+          <div class="row-f col"><label>חוזק הייצוב <b id="stabStrengthVal" dir="ltr"></b></label><input type="range" id="stabStrength" min="10" max="100" step="5"></div>
+          <div class="row-f has-icon">
+            <i class="ico gray" data-icon="hd"></i>
+            <label class="toggle"><span>זום קטן שמסתיר את השוליים</span><input type="checkbox" id="stabZoom"><i></i></label>
+          </div>
+        </div>
+        <p class="section-foot">Kol מוסיף לקליפ עצמו תנועה הפוכה לרעד (בלי קובץ חדש) ומשאיר תנועות מכוונות של המצלמה. אפשר לבטל בכל רגע.</p>
+        <div class="actions">
+          <button id="stabGo" class="primary grow">ייצב את הקליפ הנבחר</button>
+          <button id="stabCancel" class="ghost hidden">ביטול</button>
+        </div>
+        <div class="edit-tools">
+          <button id="stabScan" class="text-btn"><i data-icon="film"></i>מצא קליפים רועדים ברצף</button>
+          <span class="spacer"></span>
+          <button id="stabUndo" class="text-btn red"><i data-icon="undo"></i>הסר ייצוב</button>
+        </div>
+        <div id="stabProgress" class="progress hidden">
+          <div class="bar"><i id="stabFill"></i></div>
+          <div class="progress-text"><span id="stabLabel"></span><span id="stabPct" dir="ltr"></span></div>
+        </div>
+        <div id="stabError" class="error hidden"></div>
+        <div id="stabResult" class="hidden">
+          <div id="stabSummary" class="cut-summary"></div>
+          <div id="stabList" class="cut-list"></div>
+          <div class="actions"><button id="stabAll" class="primary grow">ייצב את כולם</button></div>
+        </div>
+
+        <h3 class="section-title">חיתוך אובייקט</h3>
+        <div class="grp">
+          <div class="row-f has-icon">
+            <i class="ico gray" data-icon="wand"></i>
+            <label class="toggle"><span>שוליים חדים (שיער, אצבעות) – איטי יותר</span><input type="checkbox" id="objSharp"><i></i></label>
+          </div>
+        </div>
+        <p class="section-foot">בחר קליפ בטיימליין ולחץ "בחר אובייקט". לוחצים על מה שרוצים, ו-Kol עוקב אחריו לאורך כל הקליפ ומוסיף מעליו שכבה של האובייקט בלבד, בלי רקע. המקור נשאר כמו שהוא – מה שתשים בין השכבות יופיע מאחורי האובייקט.</p>
+        <div class="actions">
+          <button id="objPick" class="primary grow">בחר אובייקט</button>
+          <button id="objCancel" class="ghost hidden">ביטול</button>
+        </div>
+        <div id="objProgress" class="progress hidden">
+          <div class="bar"><i id="objFill"></i></div>
+          <div class="progress-text"><span id="objLabel"></span><span id="objPct" dir="ltr"></span></div>
+        </div>
+        <div id="objError" class="error hidden"></div>
+      </section>
+
+      <!-- Sound (Premiere): isolate voices, remove music and noise, cut dead air -->
+      <section class="tab" data-tab="sound">
+
+        <h3 class="section-title">בידוד קול ושיפור דיבור</h3>
+        <div class="grp">
+          <div class="row-f col">
+            <div class="seg" id="sndWant">
+              <button data-v="voice">רק הקול</button>
+              <button data-v="music">רק מוזיקה ורקע</button>
+              <button data-v="both">שניהם</button>
+            </div>
+          </div>
+          <div class="row-f has-icon">
+            <i class="ico orange" data-icon="mic"></i>
+            <label class="toggle"><span>ניקוי רעשי רקע מהקול</span><input type="checkbox" id="sndDenoise"><i></i></label>
+          </div>
+          <div class="row-f has-icon">
+            <i class="ico indigo" data-icon="echo"></i>
+            <label class="toggle"><span>הסרת הד של החדר</span><input type="checkbox" id="sndDereverb"><i></i></label>
+          </div>
+        </div>
+        <p class="section-foot">בחר בטיימליין קליפ עם דיבור. התוצאה נכנסת למסלול אודיו מתחת למקור, באותו תזמון, והמקור מושתק (לא נמחק). רץ ברקע – אפשר להמשיך לעבוד.</p>
+        <div class="actions">
+          <button id="sndGo" class="primary grow">בודד קול לקליפ הנבחר</button>
+          <button id="sndCancel" class="ghost hidden">ביטול</button>
+        </div>
+        <div id="sndProgress" class="progress hidden">
+          <div class="bar"><i id="sndFill"></i></div>
+          <div class="progress-text"><span id="sndLabel"></span><span id="sndPct" dir="ltr"></span></div>
+        </div>
+        <div id="sndError" class="error hidden"></div>
+
+        <h3 class="section-title">קאט לחלקים מתים</h3>
+        <div class="grp">
+          <div class="row-f col"><label>לחתוך שקט ארוך מ- <b id="cutMinVal" dir="ltr"></b></label><input type="range" id="cutMin" min="0.2" max="2" step="0.05"></div>
+          <div class="row-f col"><label>להשאיר לפני ואחרי דיבור <b id="cutPadVal" dir="ltr"></b></label><input type="range" id="cutPad" min="0" max="0.5" step="0.01"></div>
+          <div class="row-f col">
+            <label>מסלולי מוזיקה <span class="hint">לא נחתכים וממשיכים ברצף</span></label>
+            <div id="cutTracks" class="track-chips"></div>
+          </div>
+        </div>
+        <p class="section-foot">מזהה איפה אף אחד לא מדבר (גם כשיש מוזיקה ברקע) ויוצר עותק של הרצף בלי הקטעים האלה. "אממ" ו"אהה" נשארים, והרצף המקורי לא משתנה.</p>
+        <div class="actions">
+          <button id="cutFind" class="primary grow">מצא קטעים מתים</button>
+          <button id="cutCancel" class="ghost hidden">ביטול</button>
+        </div>
+        <div id="cutProgress" class="progress hidden">
+          <div class="bar"><i id="cutFill"></i></div>
+          <div class="progress-text"><span id="cutLabel"></span><span id="cutPct" dir="ltr"></span></div>
+        </div>
+        <div id="cutError" class="error hidden"></div>
+        <div id="cutResult" class="hidden">
+          <div id="cutSummary" class="cut-summary"></div>
+          <div class="edit-tools">
+            <button id="cutAll" class="text-btn">סמן הכול</button>
+            <button id="cutNone" class="text-btn">בטל סימון</button>
+            <span class="spacer"></span>
+            <span class="hint">לחיצה על זמן קופצת אליו</span>
+          </div>
+          <div id="cutList" class="cut-list"></div>
+          <div class="actions"><button id="cutApply" class="primary grow">צור רצף ערוך</button></div>
+        </div>
+      </section>
+
+      <!-- Download (Premiere) -->
+      <section class="tab" data-tab="download">
+        <div class="dl-url">
+          <input id="dlUrl" type="url" dir="ltr" placeholder="https://www.youtube.com/watch?v=…" spellcheck="false">
+          <button id="dlPaste" class="ghost">הדבק</button>
+        </div>
+        <div id="dlState" class="hint dl-state" dir="auto"></div>
+        <div id="dlCard" class="grp dl-card hidden">
+          <img id="dlThumb" alt="">
+          <div class="dl-meta">
+            <div id="dlTitle" class="dl-title" dir="auto"></div>
+            <div id="dlMeta" class="hint" dir="auto"></div>
+          </div>
+        </div>
+        <div id="dlOptions" class="grp hidden">
+          <div class="row-f has-icon">
+            <i class="ico red" data-icon="film"></i>
+            <label>סוג</label>
+            <div class="seg" id="dlKind"><button data-v="mp4">MP4 וידאו</button><button data-v="mp3">MP3 320</button></div>
+          </div>
+          <div class="row-f has-icon" id="dlQualityRow"><i class="ico blue" data-icon="hd"></i><label>איכות</label><select id="dlQuality"></select></div>
+          <div class="row-f has-icon"><i class="ico gray" data-icon="folder"></i><label>יעד</label><span id="dlDest" class="hint dest" dir="auto"></span></div>
+        </div>
+        <div class="actions">
+          <button id="dlGo" class="primary grow" disabled>הורד לפרויקט</button>
+          <button id="dlCancel" class="ghost hidden">ביטול</button>
+        </div>
+        <div id="dlProgress" class="progress hidden">
+          <div class="bar"><i id="dlFill"></i></div>
+          <div class="progress-text"><span id="dlLabel"></span><span id="dlPct" dir="ltr"></span></div>
+        </div>
+        <div id="dlError" class="error hidden"></div>
+        <button id="dlLogin" class="ghost hidden">נסה שוב עם החשבון שלך מ-Helium</button>
+        <p class="section-foot">הקובץ נשמר בתיקייה Kol Downloads ליד הפרויקט ונכנס לחלון Project. הורד רק סרטונים שמותר לך להשתמש בהם (שלך, Creative Commons או באישור).</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="bottom" id="placeBar">
+    <div id="placeStatus" class="place-status" dir="auto"></div>
+    <div id="placeProgress" class="bar place-bar hidden"><i id="placeFill"></i></div>
+    <div class="bottom-row">
+      <button id="btnPlace" class="primary grow" disabled>הכנס לטיימליין</button>
+      <button id="btnStopPlace" class="primary danger grow hidden"><i data-icon="stop"></i>עצור</button>
+    </div>
+  </footer>
+
+  <!-- Object picker: click what to cut out -->
+  <div id="objSheet" class="modal hidden">
+    <div class="modal-card obj-sheet">
+      <div class="sheet-head">
+        <button id="objClose" class="text-btn">ביטול</button>
+        <h3>בחר אובייקט</h3>
+        <button id="objDone" class="text-btn" disabled><b>חתוך</b></button>
+      </div>
+      <div class="obj-tools">
+        <div class="seg" id="objMode"><button data-v="add">+ לבחור</button><button data-v="remove">− להוציא</button></div>
+        <div id="objList" class="obj-list"></div>
+        <button id="objUndoClick" class="text-btn" disabled><i data-icon="undo"></i>בטל לחיצה</button>
+      </div>
+      <div id="objStage" class="obj-stage">
+        <img id="objFrame" alt="">
+        <img id="objOverlay" alt="">
+        <div id="objDots" class="obj-dots"></div>
+        <div id="objBusy" class="obj-busy hidden"><span></span></div>
+      </div>
+      <div class="obj-time">
+        <span class="hint">רגע בקליפ</span>
+        <input type="range" id="objTime" min="0" max="1" step="0.01">
+        <span id="objTimeVal" class="hint" dir="ltr"></span>
+      </div>
+      <p class="hint obj-help">לחיצה – לבחור · "להוציא" או קליק ימני – לסמן מה לא שייך · אפשר כמה אובייקטים</p>
+    </div>
+  </div>
+
+  <!-- Font picker -->
+  <div id="fontSheet" class="modal hidden">
+    <div class="modal-card font-sheet">
+      <div class="sheet-head">
+        <input id="fontSearch" type="search" dir="auto" placeholder="חיפוש גופן…" spellcheck="false">
+        <button id="fontClose" class="text-btn"><b>סיום</b></button>
+      </div>
+      <div class="grp"><div class="row-f"><label class="toggle"><span>רק גופנים שמציגים עברית</span><input type="checkbox" id="fontHebOnly"><i></i></label></div></div>
+      <div id="fontCount" class="hint"></div>
+      <div id="fontList" class="font-list"></div>
+    </div>
+  </div>
+
+  <!-- Animation editor (entrance / exit) -->
+  <div id="animSheet" class="modal sheet-wrap clear hidden" data-beside>
+    <div class="sheet-panel">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-head">
+        <button id="animReset" class="text-btn">איפוס</button>
+        <h3 id="animTitle">אנימציית כניסה</h3>
+        <button id="animDone" class="text-btn"><b>סיום</b></button>
+      </div>
+      <div class="grp"><div id="animTypes" class="anim-types"></div></div>
+      <div id="animOptions">
+        <h3 class="section-title">תזמון</h3>
+        <div class="grp">
+          <div class="row-f"><span class="label">משך</span><span id="animDurBox"></span></div>
+          <div class="row-f"><span class="label">תאוצה</span><div class="seg" id="animEase"></div></div>
+          <div class="row-f" id="animDirRow"><span class="label">כיוון</span><div class="dir-pad" id="animDir"></div></div>
+          <div class="row-f" id="animAmountRow"><span class="label">עוצמה</span><span id="animAmountBox"></span></div>
+        </div>
+        <h3 class="section-title">מה זז</h3>
+        <div class="grp">
+          <div class="row-f col"><div class="seg" id="animBy"></div></div>
+          <div class="row-f" id="animStaggerRow"><span class="label">השהיה בין אותיות</span><span id="animStaggerBox"></span></div>
+        </div>
+        <p class="section-foot" id="animByFoot"></p>
+      </div>
+      <div class="actions"><button id="animSave" class="ghost grow"><i data-icon="plus"></i>שמור כאנימציה חדשה</button></div>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="sheet-head"><h3>הגדרות</h3><button id="btnCloseSettings" class="text-btn"><b>סיום</b></button></div>
+      <h3 class="section-title">מנוע</h3>
+      <div class="grp">
+        <div class="row-f has-icon"><i class="ico gray" data-icon="folder"></i><input id="engineRoot" class="bare" type="text" dir="ltr"></div>
+        <div class="row-f has-icon">
+          <i class="ico blue" data-icon="cpu"></i>
+          <label>מעבד</label>
+          <div class="seg" id="deviceSeg">
+            <button data-v="auto">אוטומטי</button>
+            <button data-v="cuda">כרטיס מסך</button>
+            <button data-v="cpu">מעבד</button>
+          </div>
+        </div>
+        <div class="row-f has-icon"><i class="ico orange" data-icon="bolt"></i><label class="toggle"><span>תמלול מהיר</span><input type="checkbox" id="batched"><i></i></label></div>
+      </div>
+      <p class="section-foot">תמלול מהיר: בערך פי 2, לפעמים מילה פה ושם יוצאת אחרת. מעבד בלי כרטיס מסך איטי הרבה יותר.</p>
+      <pre id="engineInfo" class="engine-info" dir="ltr"></pre>
+      <div class="actions"><button id="btnCheckEngine" class="ghost grow">בדוק מנוע</button></div>
+    </div>
+  </div>
+
+  <!-- Premiere: clips the background audio can't read -->
+  <div id="problemModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>יש קליפים שאני לא יכול לקרוא ברקע</h3>
+      <ul id="problemList" class="problem-list"></ul>
+      <p class="hint">ייצוא דרך פרימייר כולל אותם, אבל פרימייר נעול עד שהייצוא נגמר. דילוג ממשיך ברקע בלי הסאונד שלהם (לא יהיו להם כתוביות).</p>
+      <div class="actions">
+        <button id="btnProblemExport" class="primary">ייצוא דרך פרימייר</button>
+        <button id="btnProblemSkip" class="ghost">דלג עליהם</button>
+        <span class="spacer"></span>
+        <button id="btnProblemCancel" class="ghost">ביטול</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="sim/vfs.js"></script>
+  <script src="js/segmenter.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/anim.js"></script>
+  <script src="js/style.js"></script>
+  <script src="js/host.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="sim/bridge.js"></script>
+  <script src="js/fonts.js"></script>
+  <script src="js/props.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/images.js"></script>
+  <script src="js/download.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/cut.js"></script>
+  <script src="js/video.js"></script>
+</body>
+</html>

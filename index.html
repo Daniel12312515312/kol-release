@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kol – כתוביות בעברית לפרמייר ואפטר</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Kol: פאנל לפרמייר ולאפטר אפקטס שמתמלל עברית ואנגלית, מעצב כל שורה ומכניס אותה לטיימליין. גם הסרת רקע, בידוד קול, חיתוך שקט וייצוב. הכול רץ על המחשב שלכם.">
+<meta name="theme-color" content="#0D0D0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2316150F'/%3E%3Cpath d='M5 10v4M9.5 6.5v11M14 9v6M18.5 7.5v9' stroke='%23FFD21A' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- page: Birzia (assets/fonts) for headings, Heebo + Inter for text, IBM Plex Mono for timecodes.
+     The panel's subtitle styles load with the simulator (js/site.js). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<script>
+  // a non-Hebrew browser's first visit opens in English (js/i18n.js); hide the Hebrew until it switches
+  try {
+    var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'he'];
+    if (!localStorage.getItem('kol-site-lang') && !ls.some(function (l) { return /^(he|iw)\b/i.test(l); })) {
+      document.documentElement.classList.add('i18n-wait');
+      setTimeout(function () { document.documentElement.classList.remove('i18n-wait'); }, 1500);
+    }
+  } catch (e) {}
+</script>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/birzia-bold.woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="M5 10v4M9.5 6.5v11M14 9v6M18.5 7.5v9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5L5 20"/></g></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h1.5M7 8v8M11 4v16M15 7v10M19 10v4M21.5 12H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 4h3.5v16H6.5zM14 4h3.5v16H14z" fill="currentColor"/></symbol>
+    <symbol id="i-start" viewBox="0 0 24 24"><path d="M6 5v14M19 5v14L9 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-seq" viewBox="0 0 24 24"><path d="M3 7h9M3 12h13M3 17h6M17 4v16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-insert" viewBox="0 0 24 24"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5M4 16v2.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- a soft light that follows the mouse, behind everything (site.js) -->
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#try" aria-label="Kol"><span class="logo"><svg><use href="#i-mark"/></svg></span>Kol</a>
+    <nav class="top-links">
+      <a href="#try" data-i18n="nav_try">נסו</a>
+      <a href="#features" data-i18n="nav_features">יכולות</a>
+      <a href="#install" data-i18n="nav_install">התקנה</a>
+      <a href="#faq" data-i18n="nav_faq">שאלות</a>
+    </nav>
+    <button class="lang" id="langBtn" type="button" data-i18n="lang_btn">English</button>
+    <a class="btn yellow small" href="https://github.com/Daniel12312515312/kol-release/releases/latest/download/Kol-Setup.exe"><svg><use href="#i-download"/></svg><span data-i18n="nav_download">הורדה</span></a>
+  </div>
+</header>
+
+<main>
+
+  <!-- hero: the promise, and right under it the real panel at work in a pretend Premiere.
+       The demo starts by itself once the panel is ready (js/editor.js). -->
+  <section class="hero lit" id="try">
+    <div class="wrap hero-copy">
+      <p class="pill-note in" style="--d:0"><i></i><span data-i18n="hero_pill">לפרמייר ולאפטר אפקטס · חינם</span></p>
+      <h1 class="in" style="--d:1" data-i18n="hero_title">כתוביות בעברית, <br><mark>בלי להקליד.</mark></h1>
+      <p class="lead in" style="--d:2" data-i18n="hero_sub">Kol הוא פאנל שיושב בתוך פרמייר ואפטר. הוא מתמלל עברית ואנגלית, מעצב כל שורה ומכניס אותה לטיימליין בדיוק בזמן. הכול רץ על המחשב שלכם.</p>
+      <div class="cta-row in" style="--d:3">
+        <a class="btn yellow" href="https://github.com/Daniel12312515312/kol-release/releases/latest/download/Kol-Setup.exe"><svg><use href="#i-download"/></svg><span data-i18n="hero_cta">הורדה חינם</span></a>
+        <a class="btn line" href="#how"><span data-i18n="hero_cta2">איך זה עובד</span><svg><use href="#i-down"/></svg></a>
+      </div>
+      <p class="meta in" style="--d:4"><span>Windows 10/11</span><span>Premiere Pro 2026</span><span>After Effects 2026</span></p>
+    </div>
+
+    <div class="app-wrap" id="appWrap">
+      <div class="bezel">
+      <div class="app" id="app" data-host="PPRO" dir="ltr">
+        <div class="app-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="app-title" id="appTitle">Premiere Pro</span>
+          <span class="grow"></span>
+          <div class="seg-mini" id="hostSwitch" role="group" aria-label="host">
+            <button type="button" class="on" data-host="PPRO">Premiere Pro</button>
+            <button type="button" data-host="AEFT">After Effects</button>
+          </div>
+          <button type="button" class="bar-btn" id="simReset"><svg class="ic"><use href="#i-reset"/></svg><span data-i18n="ed_reset">מההתחלה</span></button>
+        </div>
+        <!-- phones only: the viewer and the panel take turns (editor.js) -->
+        <div class="pane-switch" id="paneSwitch">
+          <button type="button" class="on" data-pane="main"><svg class="ic"><use href="#i-video"/></svg><span data-i18n="ed_pane_main">תצוגה וטיימליין</span></button>
+          <button type="button" data-pane="panel"><svg class="ic"><use href="#i-mark"/></svg><span data-i18n="ed_pane_panel">הפאנל של Kol</span></button>
+        </div>
+        <div class="app-body">
+          <div class="app-main">
+            <div class="monitor" id="monitor">
+              <canvas id="studio"></canvas>
+              <div class="mon-images" id="monImages"></div>
+              <div class="mon-subs" id="monSubs"></div>
+              <div class="mon-loading"><span data-i18n="ed_loading">טוען את הסטודיו…</span></div>
+              <button type="button" class="mon-cta" id="monCta"><i><svg><use href="#i-play"/></svg></i><span data-i18n="mon_cta">צפו בהדגמה האוטומטית</span><small data-i18n="mon_cta_s">כחצי דקה</small></button>
+            </div>
+            <div class="transport">
+              <button type="button" id="tStart" class="t-btn" aria-label="start"><svg><use href="#i-start"/></svg></button>
+              <button type="button" id="tPlay" class="t-btn play" aria-label="play"><svg class="p1"><use href="#i-play"/></svg><svg class="p2"><use href="#i-pause"/></svg></button>
+              <span class="tc" id="tc">00:00:00:00</span>
+              <span class="tc dim">/ <span id="tcDur">00:00:30:00</span></span>
+              <span class="grow"></span>
+              <span class="seq-name" id="seqName"></span>
+            </div>
+            <div class="timeline" id="timeline">
+              <div class="tl-tabs" id="tlTabs"></div>
+              <div class="tl-grid">
+                <div class="tl-heads"><div class="tl-head-ruler"></div><div id="tlHeads"></div></div>
+                <div class="tl-scroll" id="tlScroll">
+                  <div class="tl-body" id="tlBody">
+                    <div class="tl-ruler" id="tlRuler"></div>
+                    <div class="tl-lanes" id="tlLanes"></div>
+                    <div class="tl-playhead" id="tlPlayhead"><i></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ghost-cursor" id="ghost" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.1 1.5 3.7 6.6-2.6 1.5-3.7-6.6L5.6 18.4z"/></svg><i></i></div>
+          <aside class="app-panel">
+            <div class="panel-head"><svg><use href="#i-mark"/></svg><span>Kol</span><span class="grow"></span><span class="panel-dot"></span></div>
+            <iframe id="kolPanel" title="Kol panel"></iframe>
+          </aside>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- the remote: run the demo, or walk the steps yourself -->
+    <div class="wrap tour-wrap">
+      <div class="remote"><div class="tour" id="tour">
+        <button type="button" data-step="auto" class="auto"><svg class="ic p1"><use href="#i-play"/></svg><svg class="ic p2"><use href="#i-pause"/></svg><span class="l1" data-i18n="tour_auto">הדגמה אוטומטית</span><span class="l2" data-i18n="tour_auto_stop">עצור הדגמה</span></button>
+        <span class="tour-sep"></span>
+        <button type="button" data-step="transcribe"><i>1</i><span data-i18n="tour_1">תמלל</span><svg class="ok"><use href="#i-check"/></svg></button>
+        <button type="button" data-step="style"><i>2</i><span data-i18n="tour_2">עצב</span><svg class="ok"><use href="#i-check"/></svg></button>
+        <button type="button" data-step="place"><i>3</i><span data-i18n="tour_3">הכנס</span><svg class="ok"><use href="#i-check"/></svg></button>
+        <button type="button" data-step="play"><i>4</i><span data-i18n="tour_4">נגן</span><svg class="ok"><use href="#i-check"/></svg></button>
+        <span class="tour-sep"></span>
+        <button type="button" data-step="images" class="extra"><svg class="ic"><use href="#i-photo"/></svg><span data-i18n="tour_img">תמונות</span><svg class="ok"><use href="#i-check"/></svg></button>
+        <button type="button" data-step="sound" class="extra"><svg class="ic"><use href="#i-wave"/></svg><span data-i18n="tour_snd">סאונד</span><svg class="ok"><use href="#i-check"/></svg></button>
+        <button type="button" data-step="video" class="extra pr-only"><svg class="ic"><use href="#i-video"/></svg><span data-i18n="tour_vid">וידאו</span><svg class="ok"><use href="#i-check"/></svg></button>
+      </div></div>
+      <p class="tour-hint" id="tourHint" data-i18n="tour_next_transcribe">התחילו מ"תמלל" בפאנל.</p>
+      <p class="app-note" data-i18n="try_note">ההדגמה לא שולחת שום דבר לשום מקום. הפאנל בעברית, כמו בתוסף עצמו.</p>
+    </div>
+  </section>
+
+  <!-- how it works: what the demo above just did, step by step -->
+  <section class="how lit" id="how">
+    <div class="wrap">
+      <div class="head">
+        <p class="label rv"><i></i><span data-i18n="hw_label">01 · איך זה עובד</span></p>
+        <h2 class="rv" data-i18n="hw_title">מהקלטה לכתוביות, <mark>בלי לצאת מהטיימליין</mark>.</h2>
+        <p class="lead rv" data-i18n="hw_lead">זה בדיוק מה שההדגמה למעלה עושה.</p>
+      </div>
+      <ol class="flow">
+        <li class="rv"><span class="flow-ic"><svg><use href="#i-seq"/></svg></span><h3 data-i18n="hw1_t">בוחרים רצף</h3><p data-i18n="hw1_p">פותחים את Kol ליד הטיימליין. הוא קורא את הרצף הפעיל בפרמייר, או את הקומפוזיציה באפטר.</p></li>
+        <li class="rv"><span class="flow-ic"><svg><use href="#i-wave"/></svg></span><h3 data-i18n="hw2_t">מתמללים</h3><p data-i18n="hw2_p">לחיצה אחת, והמנוע על המחשב שלכם מחזיר כל מילה עם הזמן שלה. מילים שהוא לא בטוח בהן מסומנות לבדיקה.</p></li>
+        <li class="rv"><span class="flow-ic"><svg><use href="#i-type"/></svg></span><h3 data-i18n="hw3_t">מעצבים</h3><p data-i18n="hw3_p">בוחרים סגנון ואנימציה וגוררים את הכתובית למקום. רואים הכול בתצוגה לפני שמשהו נכנס.</p></li>
+        <li class="rv"><span class="flow-ic"><svg><use href="#i-insert"/></svg></span><h3 data-i18n="hw4_t">מכניסים</h3><p data-i18n="hw4_p">כל שורה נכנסת לטיימליין בזמן שלה, כקליפ גרפי שאפשר לערוך כמו כל קליפ אחר.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- before and after: the same job by hand and with Kol -->
+  <section class="compare" id="compare">
+    <div class="wrap">
+      <div class="head">
+        <p class="label rv"><i></i><span data-i18n="cp_label">02 · לפני ואחרי</span></p>
+        <h2 class="rv" data-i18n="cp_title">פחות הקלדה, <mark>יותר עריכה</mark>.</h2>
+      </div>
+      <div class="vs">
+        <div class="vs-col by-hand rv">
+          <p class="vs-head" data-i18n="cp_hand">בעבודה ידנית</p>
+          <ul>
+            <li><svg><use href="#i-x"/></svg><span data-i18n="cp_h1">מקשיבים לכל משפט ומקלידים אותו.</span></li>
+            <li><svg><use href="#i-x"/></svg><span data-i18n="cp_h2">מסמנים כניסה ויציאה לכל כתובית בנפרד.</span></li>
+            <li><svg><use href="#i-x"/></svg><span data-i18n="cp_h3">מעצבים כל שורה לבד, ומתקנים כשמשהו זז.</span></li>
+            <li><svg><use href="#i-x"/></svg><span data-i18n="cp_h4">או מעלים את החומר לשירות בענן ומחכים בתור.</span></li>
+          </ul>
+        </div>
+        <div class="vs-col with-kol rv">
+          <p class="vs-head"><span class="logo"><svg><use href="#i-mark"/></svg></span><span data-i18n="cp_kol">עם Kol</span></p>
+          <ul>
+            <li><svg><use href="#i-check"/></svg><span data-i18n="cp_k1">התמלול חוזר עם הזמן של כל מילה.</span></li>
+            <li><svg><use href="#i-check"/></svg><span data-i18n="cp_k2">הכתוביות נכנסות לטיימליין בזמן שלהן, בלחיצה אחת.</span></li>
+            <li><svg><use href="#i-check"/></svg><span data-i18n="cp_k3">סגנון אחד לכל השורות, וכל שורה נשארת עריכה.</span></li>
+            <li><svg><use href="#i-check"/></svg><span data-i18n="cp_k4">הכול רץ על המחשב שלכם. בלי העלאה ובלי תור.</span></li>
+          </ul>
+          <p class="vs-note" data-i18n="cp_note">נמדד: 12 דקות של עברית תומללו ב-23 שניות, על RTX 3060.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- what it does -->
+  <section class="features lit" id="features">
+    <div class="wrap">
+      <div class="head">
+        <p class="label rv"><i></i><span data-i18n="ft_label">03 · יכולות</span></p>
+        <h2 class="rv" data-i18n="ft_title">שישה כלים, <mark>פאנל אחד</mark>.</h2>
+        <p class="lead rv" data-i18n="ft_lead">כל מה שצריך כדי לסיים פרק מהר יותר, בלי לצאת מהטיימליין.</p>
+      </div>
+      <div class="cards">
+        <article class="card rv">
+          <img src="assets/renders/i-mic.webp" alt="" width="640" height="640" loading="lazy">
+          <h3 data-i18n="f1_t">מתמלל עברית ואנגלית</h3>
+          <p data-i18n="f1_p">כל מילה חוזרת עם הזמן שלה. מילים שהמודל לא בטוח בהן מסומנות, ואתם מתקנים לפני שמשהו נכנס.</p>
+          <span class="tag">Whisper · ivrit.ai</span>
+        </article>
+        <article class="card rv">
+          <img src="assets/renders/i-type.webp" alt="" width="640" height="640" loading="lazy">
+          <h3 data-i18n="f2_t">מעצב כל שורה</h3>
+          <p data-i18n="f2_p">סגנונות מוכנים לסרטים ולרשתות, אנימציות, וגרירה של הכתובית ישר על התצוגה.</p>
+          <span class="tag" data-i18n="f2_tag">7 סגנונות · 6 אנימציות</span>
+        </article>
+        <article class="card rv">
+          <img src="assets/renders/i-photo.webp" alt="" width="640" height="640" loading="lazy">
+          <h3 data-i18n="f3_t">תמונות בלי רקע</h3>
+          <p data-i18n="f3_p">מדביקים תמונה באיכות מלאה, ולחיצה אחת מסירה את הרקע. עובד גם על וידאו.</p>
+          <span class="tag">BiRefNet</span>
+        </article>
+        <article class="card rv">
+          <img src="assets/renders/i-phones.webp" alt="" width="640" height="640" loading="lazy">
+          <h3 data-i18n="f4_t">סאונד נקי</h3>
+          <p data-i18n="f4_p">מבודד את הדיבור ומוריד מוזיקה, רעש והד של חדר.</p>
+          <span class="tag">RoFormer</span>
+        </article>
+        <article class="card rv">
+          <img src="assets/renders/i-cut.webp" alt="" width="640" height="640" loading="lazy">
+          <h3 data-i18n="f5_t">חיתוך שקט</h3>
+          <p data-i18n="f5_p">מוצא את השתיקות וחותך אותן לעותק חדש של הרצף. המקורי נשאר בדיוק כמו שהיה.</p>
+          <span class="tag" data-i18n="f5_tag">עותק "– ערוך"</span>
+        </article>
+        <article class="card rv">
+          <img src="assets/renders/i-camera.webp" alt="" width="640" height="640" loading="lazy">
+          <h3 data-i18n="f6_t">ייצוב ומעקב</h3>
+          <p data-i18n="f6_p">מייצב צילום רועד, ולחיצה על אובייקט עוקבת אחריו לאורך כל הקליף.</p>
+          <span class="tag">SAM 2 · Premiere</span>
+        </article>
+      </div>
+      <ul class="also rv">
+        <li><svg><use href="#i-check"/></svg><span data-i18n="al_1">פרמייר ואפטר אפקטס</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-i18n="al_2">ייצוא SRT</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-i18n="al_3">שירים נשארים בחוץ</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-i18n="al_4">בלי חשבון ובלי ענן</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- the looks that come with the panel, drawn the way the panel draws them (js/site.js) -->
+  <section class="looks lit" id="looks">
+    <div class="wrap">
+      <div class="head">
+        <p class="label rv"><i></i><span data-i18n="ls_label">04 · סגנונות</span></p>
+        <h2 class="rv" data-i18n="ls_title">שבעה סגנונות, <mark>מוכנים ללחיצה</mark>.</h2>
+        <p class="lead rv" data-i18n="ls_lead">אלה הסגנונות שמגיעים עם הפאנל, כמו שהם נראים על הצילום. בכל אחד אפשר לשנות גופן, צבע, קו, צל ואנימציה, ולשמור סגנון משלכם.</p>
+      </div>
+      <div class="look-grid" id="lookGrid"></div>
+    </div>
+  </section>
+
+  <!-- measured speed -->
+  <section class="speed" id="speed">
+    <div class="wrap">
+      <div class="head">
+        <p class="label rv"><i></i><span data-i18n="sp_label">05 · מהירות</span></p>
+        <h2 class="rv" data-i18n="sp_title">מהיר, כי הכול רץ על <mark>כרטיס המסך</mark> שלכם.</h2>
+      </div>
+      <div class="stats">
+        <div class="stat rv"><p class="num"><span class="count" data-to="23">23</span><small data-i18n="st1_u">שנ׳</small></p><p data-i18n="st1">לתמלל 12 דקות של עברית</p></div>
+        <div class="stat rv"><p class="num"><span class="count" data-to="3.5" data-dec="1">3.5</span><small data-i18n="st2_u">דק׳</small></p><p data-i18n="st2">להכניס 965 כתוביות לפרמייר</p></div>
+        <div class="stat rv"><p class="num"><span class="count" data-to="0.7" data-dec="1">0.7</span><small data-i18n="st3_u">שנ׳</small></p><p data-i18n="st3">לפריים, בהסרת רקע מווידאו</p></div>
+      </div>
+      <p class="note rv" data-i18n="sp_note">נמדד על RTX 3060 עם פרויקטים אמיתיים. אין העלאה, אין תור, ופרמייר נשאר פנוי לעבודה.</p>
+    </div>
+  </section>
+
+  <!-- install -->
+  <section class="install lit" id="install">
+    <div class="wrap">
+      <div class="head">
+        <p class="label rv"><i></i><span data-i18n="in_label">06 · התקנה</span></p>
+        <h2 class="rv" data-i18n="in_title">מתקינים <mark>בארבעה צעדים</mark>.</h2>
+      </div>
+      <div class="install-grid">
+        <ol class="steps">
+          <li class="rv"><h3 data-i18n="s1_t">מורידים את ההתקנה</h3><p data-i18n="s1_p">קובץ קטן אחד, Kol-Setup.exe. הוא מוריד את המנוע לבד.</p></li>
+          <li class="rv"><h3 data-i18n="s2_t">מריצים אותו</h3><p data-i18n="s2_p">אם Windows מציג Windows protected your PC: More info ← Run anyway. הקובץ לא חתום בתעודה בתשלום.</p></li>
+          <li class="rv"><h3 data-i18n="s3_t">מתקינים את המנוע</h3><p data-i18n="s3_p">לוחצים התקן. המנוע המלא, בערך 13GB, יורד לבד. אפשר לעצור וההתקנה ממשיכה מאיפה שהפסיקה.</p></li>
+          <li class="rv"><h3 data-i18n="s4_t">פותחים</h3><p data-i18n="s4_p">Window ← Extensions ← Kol Subtitles. בפעם הראשונה הוא נפתח לבד.</p></li>
+        </ol>
+        <aside class="dl rv">
+          <div class="dl-file">
+            <span class="logo big"><svg><use href="#i-mark"/></svg></span>
+            <div><b>Kol-Setup.exe</b><span data-i18n="dl_meta">קובץ קטן · מוריד את המנוע לבד</span></div>
+          </div>
+          <a class="btn yellow wide" href="https://github.com/Daniel12312515312/kol-release/releases/latest/download/Kol-Setup.exe"><svg><use href="#i-download"/></svg><span data-i18n="dl_cta">הורדה חינם</span></a>
+          <dl class="req">
+            <div><dt data-i18n="rq_apps_k">תוכנות</dt><dd data-i18n="rq_apps_v">Premiere Pro, After Effects (נבדק על 2026)</dd></div>
+            <div><dt data-i18n="rq_os_k">מערכת</dt><dd data-i18n="rq_os_v">Windows 10/11</dd></div>
+            <div><dt data-i18n="rq_gpu_k">כרטיס מסך</dt><dd data-i18n="rq_gpu_v">NVIDIA עם CUDA 12 (נבדק על RTX 3060). עובד גם בלי, לאט יותר.</dd></div>
+            <div><dt data-i18n="rq_disk_k">נפח</dt><dd data-i18n="rq_disk_v">בערך 20GB פנויים (המנוע: פייתון ומודלים)</dd></div>
+            <div><dt data-i18n="rq_lang_k">שפות</dt><dd data-i18n="rq_lang_v">עברית, אנגלית, או מעורב</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- questions -->
+  <section class="faq" id="faq">
+    <div class="wrap faq-grid">
+      <div class="head">
+        <p class="label rv"><i></i><span data-i18n="fq_label">07 · שאלות</span></p>
+        <h2 class="rv" data-i18n="fq_title">שאלות נפוצות.</h2>
+        <div class="contact rv">
+          <p data-i18n="fq_contact">לא מצאתם תשובה? כתבו לנו.</p>
+          <div class="mail-row"><span class="mail" id="mail">kol.support@example.com</span><button type="button" class="copy" id="copyMail"><svg><use href="#i-copy"/></svg><span data-i18n="copy">העתקה</span></button></div>
+        </div>
+      </div>
+      <div class="qa">
+        <details class="rv"><summary><span data-i18n="q1">הקבצים שלי נשלחים לאינטרנט?</span><svg><use href="#i-plus"/></svg></summary><p data-i18n="a1">לא. התמלול, הסרת הרקע, בידוד הקול והייצוב רצים על המחשב שלכם. גם האתר הזה לא אוסף נתוני שימוש.</p></details>
+        <details class="rv"><summary><span data-i18n="q2">כמה מהיר התמלול?</span><svg><use href="#i-plus"/></svg></summary><p data-i18n="a2">על RTX 3060, רצף של 12 דקות בעברית תומלל ב-23 שניות, ופרמייר נשאר פנוי לעבודה כל הזמן הזה.</p></details>
+        <details class="rv"><summary><span data-i18n="q3">איך הכתוביות נראות בפרמייר?</span><svg><use href="#i-plus"/></svg></summary><p data-i18n="a3">כל כתובית היא קליפ גרפי מעוצב, עם האנימציה שבחרתם, ואפשר לשנות אותה ידנית ב-Essential Graphics. ברשימות ארוכות מאוד Kol בונה שכבת כתוביות מקוננת, כדי שפרמייר יישאר מהיר.</p></details>
+        <details class="rv"><summary><span data-i18n="q4">ובאפטר אפקטס?</span><svg><use href="#i-plus"/></svg></summary><p data-i18n="a4">כל כתובית היא שכבת טקסט, וכולן מחוברות ל-Null אחד כדי להזיז ולהגדיל את כולן יחד. אפשר גם לייצא SRT.</p></details>
+        <details class="rv"><summary><span data-i18n="q5">ואם אין לי כרטיס NVIDIA?</span><svg><use href="#i-plus"/></svg></summary><p data-i18n="a5">התמלול רץ גם על המעבד, אבל לאט יותר באופן משמעותי. הסרת רקע, בידוד קול וחיתוך אובייקט צריכים כרטיס מסך כדי לעבוד בזמן סביר.</p></details>
+        <details class="rv"><summary><span data-i18n="q6">ההדגמה באתר היא התוסף האמיתי?</span><svg><use href="#i-plus"/></svg></summary><p data-i18n="a6">הפאנל בהדגמה הוא אותו קוד בדיוק. רק פרמייר והמנוע מדומים: במקום צילום אמיתי יש סטודיו תלת-ממדי, ובמקום Whisper יש תמלול מוכן מראש.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot lit">
+  <div class="wrap">
+    <div class="closing rv">
+      <p class="foot-line" data-i18n="foot_line">כתוביות בעברית, <mark>בלי להקליד.</mark></p>
+      <p class="closing-sub" data-i18n="foot_sub">חינם, לפרמייר ולאפטר, והכול רץ על המחשב שלכם.</p>
+      <div class="closing-cta">
+        <a class="btn yellow" href="https://github.com/Daniel12312515312/kol-release/releases/latest/download/Kol-Setup.exe"><svg><use href="#i-download"/></svg><span data-i18n="foot_cta">הורדת Kol</span></a>
+        <a class="btn line" href="#try"><span data-i18n="foot_cta2">לראות שוב את ההדגמה</span></a>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span class="brand small"><span class="logo"><svg><use href="#i-mark"/></svg></span>Kol</span>
+      <nav class="foot-links">
+        <a href="#how" data-i18n="nav_how">איך זה עובד</a>
+        <a href="#features" data-i18n="nav_features">יכולות</a>
+        <a href="#install" data-i18n="nav_install">התקנה</a>
+        <a href="#faq" data-i18n="nav_faq">שאלות</a>
+      </nav>
+      <span class="grow"></span>
+      <span class="fine">© 2026 · <span data-i18n="foot">Kol אינו מוצר של Adobe. Premiere Pro ו-After Effects הם סימנים מסחריים של Adobe.</span></span>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="js/site.js"></script>
+</body>
+</html>
